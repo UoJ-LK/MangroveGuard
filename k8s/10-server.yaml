@@ -29,10 +29,14 @@ spec:
     spec:
       imagePullSecrets:
         - name: github-secret
+      # This app's own UID/GID on the file server (web apps get one each:
+      # 2000 landing, 2001 counseling, 2002 mangrove-guard, 2003 tms). The
+      # image's files belong to "node" (1000) but are world-readable, and the
+      # root filesystem is read-only anyway, so a different UID is fine.
       securityContext:
         runAsNonRoot: true
-        runAsUser: 1000 # "node" user in node:alpine
-        runAsGroup: 1000
+        runAsUser: 2002
+        runAsGroup: 2002
       containers:
         - name: server
           image: ghcr.io/uoj-lk/mangroveguard/server:latest
